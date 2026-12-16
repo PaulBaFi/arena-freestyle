@@ -1,0 +1,97 @@
+---
+import { LEGAL_LINKS, SOCIAL_LINKS } from "@/lib/data";
+import LogoDark from "public/LOGO_DARK.svg";
+import Cta from "../CTA.astro";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="w-full mt-48 bg-surface-accent border-t border-white/5 px-4 md:px-8 pt-12 pb-8">
+  <Cta />
+
+  <div class="container mx-auto mt-24">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-10">
+      <a href="/" class="flex items-center shrink-0">
+        <LogoDark class="w-24 h-auto text-primary" width={128} />
+        <span class="font-display text-base-ink text-2xl leading-tight tracking-wide">
+          Arena <br class="hidden sm:inline" />
+          Freestyle
+        </span>
+      </a>
+
+      <ul class="flex items-center gap-5" aria-label="Redes sociales">
+        {SOCIAL_LINKS.map((social) => (
+          <li>
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.name}
+              class="inline-flex items-center justify-center text-muted-ink hover:text-base-ink hover:scale-110 transition-all duration-200"
+            >
+              <span
+                class:list={["social-icon", `social-icon--${social.iconSlug}`]}
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <hr class="border-muted-ink/20" />
+
+    <div class="pt-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 tracking-wider text-xs sm:text-sm text-muted-ink/50">
+      <p>Arena Freestyle © {currentYear} | Todos los derechos reservados</p>
+
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {LEGAL_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.url}
+              class="hover:text-base-ink transition-colors duration-200"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .social-icon {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    background-color: currentColor;
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .social-icon--facebook {
+    -webkit-mask-image: url("/sources/icons/Facebook-Icon.svg");
+    mask-image: url("/sources/icons/Facebook-Icon.svg");
+  }
+
+  .social-icon--instagram {
+    -webkit-mask-image: url("/sources/icons/Instagram-Icon.svg");
+    mask-image: url("/sources/icons/Instagram-Icon.svg");
+  }
+
+  .social-icon--youtube {
+    -webkit-mask-image: url("/sources/icons/Youtube-Icon.svg");
+    mask-image: url("/sources/icons/Youtube-Icon.svg");
+  }
+
+  .social-icon--linkedin {
+    -webkit-mask-image: url("/sources/icons/LinkedIn-Icon.svg");
+    mask-image: url("/sources/icons/LinkedIn-Icon.svg");
+  }
+</style>

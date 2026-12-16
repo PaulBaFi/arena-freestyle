@@ -1,0 +1,19 @@
+---
+import Heading from "../Heading.astro";
+import EventCard from "@/components/EventCard";
+import { EVENTOS } from "@/lib/data";
+---
+
+<article class="container mx-auto space-y-12">
+  <Heading
+    title="Eventos Destacados"
+    eyebrow="En la mira de todos"
+    alignment="center"
+  />
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
+    {EVENTOS.map((evento) => (
+      <EventCard titulo={evento.titulo} imagen={evento.imagen} />
+    ))}
+  </div>
+</article>

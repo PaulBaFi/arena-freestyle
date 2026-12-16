@@ -1,0 +1,219 @@
+---
+import LogoDark from "public/LOGO_DARK.svg";
+import { NAVIGATION } from "@/lib/data";
+import { ChevronDown, Menu, Search, X } from "@lucide/astro";
+---
+
+<nav
+  id="main-nav"
+  class="fixed top-0 left-0 z-90 w-full px-4 py-3 md:px-8 md:py-4 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-200"
+>
+  <div class="container mx-auto flex items-center justify-between gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center">
+    <a href="/" class="flex items-center shrink-0 lg:justify-self-start">
+      <LogoDark class="w-12 h-auto text-primary" width={128} />
+
+      <span class="font-display text-base-ink text-xl tracking-wide">
+        Arena Freestyle
+      </span>
+    </a>
+
+    <ul class="hidden lg:flex gap-2 items-center justify-center">
+      {NAVIGATION.map((nav) => {
+        const hasChilds = Boolean(nav.childs && nav.childs.length > 0);
+
+        return (
+          <li class={hasChilds ? "relative group/nav" : "relative"}>
+            {hasChilds ? (
+              <>
+                <a
+                  href={nav.url}
+                  aria-haspopup="menu"
+                  class="nav-item inline-flex items-center gap-1.5 font-display text-base tracking-wide"
+                >
+                  <span>{nav.label}</span>
+                  <ChevronDown
+                    class="w-4 h-4 transition-transform duration-200 group-hover/nav:rotate-180 group-focus-within/nav:rotate-180"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <div
+                  role="menu"
+                  class="invisible opacity-0 translate-y-1.5 pointer-events-none group-hover/nav:visible group-hover/nav:opacity-100 group-hover/nav:translate-y-0 group-hover/nav:pointer-events-auto group-focus-within/nav:visible group-focus-within/nav:opacity-100 group-focus-within/nav:translate-y-0 group-focus-within/nav:pointer-events-auto transition-all duration-150 ease-out absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-52 z-50"
+                >
+                  <ul class="rounded-xl border border-white/10 bg-surface-accent/95 backdrop-blur-md p-1.5 shadow-xl shadow-black/40 flex flex-col gap-0.5">
+                    {nav.childs!.map((child) => (
+                      <li role="none">
+                        <a
+                          href={child.url}
+                          role="menuitem"
+                          class="flex items-center justify-between rounded-lg px-3.5 py-2 font-sans text-sm text-muted-ink hover:bg-white/5 hover:text-base-ink focus-visible:bg-white/5 focus-visible:text-base-ink focus-visible:outline-none transition-colors"
+                        >
+                          <span>{child.label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            ) : (
+              <a
+                href={nav.url}
+                class="nav-item font-display text-base tracking-wide"
+              >
+                {nav.label}
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="hidden lg:flex gap-3 items-center shrink-0 lg:justify-self-end">
+      <a href="/registro" class="btn btn-secondary">
+        Registrarse
+      </a>
+      <a href="/login" class="btn btn-primary">
+        Iniciar Sesión
+      </a>
+    </div>
+
+    <button
+      id="mobile-menu-open"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+      class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-base-ink hover:bg-white/5 transition-colors cursor-pointer"
+    >
+      <Menu class="w-6 h-6" aria-hidden="true" />
+    </button>
+  </div>
+</nav>
+
+<div
+  id="mobile-drawer"
+  aria-hidden="true"
+  class="fixed inset-0 z-90 hidden flex-col bg-surface-accent/95 backdrop-blur-md lg:hidden"
+>
+  <!-- Cabecera fija arriba -->
+  <div class="shrink-0 flex items-center justify-between px-4 py-3 border-b border-white/5">
+    <a href="/" class="flex items-center">
+      <LogoDark class="w-12 h-auto text-primary" width={128} />
+
+      <span class="font-display text-base-ink text-xl tracking-wide">
+        Arena Freestyle
+      </span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="mobile-search-toggle"
+        type="button"
+        aria-label="Buscar"
+        aria-expanded="false"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-base-ink hover:bg-white/5 transition-colors cursor-pointer"
+      >
+        <Search class="w-5 h-5" aria-hidden="true" />
+      </button>
+
+      <button
+        id="mobile-menu-close"
+        type="button"
+        aria-label="Cerrar menú"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-base-ink hover:bg-white/5 transition-colors cursor-pointer"
+      >
+        <X class="w-6 h-6" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Área desplazable (buscador + enlaces + acordeón) -->
+  <div class="flex-1 min-h-0 overflow-y-auto">
+    <div id="mobile-search-panel" class="hidden px-6 pt-4">
+      <form class="search-bar" action="/buscar" method="get">
+        <Search class="search-bar__leading-icon w-5 h-5" aria-hidden="true" />
+        <input
+          type="search"
+          name="q"
+          class="search-bar__input"
+          placeholder="Buscar eventos, artistas o lugares..."
+        />
+        <button type="submit" class="search-bar__submit">
+          Buscar
+        </button>
+      </form>
+    </div>
+
+    <ul class="px-6 py-4 flex flex-col divide-y divide-white/10">
+      {NAVIGATION.map((nav) => {
+        const hasChilds = Boolean(nav.childs && nav.childs.length > 0);
+        return (
+          <li class="py-1">
+            {hasChilds ? (
+              <div class="mobile-accordion">
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  class="mobile-accordion__trigger w-full flex items-center justify-between py-4 font-display text-xl tracking-wide text-base-ink cursor-pointer"
+                >
+                  <span>{nav.label}</span>
+                  <ChevronDown
+                    class="mobile-accordion__chevron w-5 h-5 text-base-ink transition-transform duration-200"
+                    aria-hidden="true"
+                  />
+                </button>
+                <ul class="mobile-accordion__panel hidden pb-3 pl-4 flex flex-col gap-2">
+                  {nav.childs!.map((child) => (
+                    <li>
+                      <a
+                        href={child.url}
+                        class="block py-1.5 text-base text-muted-ink hover:text-base-ink transition-colors"
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <a
+                href={nav.url}
+                class="block py-4 font-display text-xl tracking-wide text-base-ink hover:text-primary transition-colors"
+              >
+                {nav.label}
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <!-- Footer fijo abajo sin deformarse -->
+  <div class="shrink-0 px-6 py-4 border-t border-white/10 bg-surface-accent flex flex-col gap-3">
+    <a
+      href="/registro"
+      class="inline-flex items-center justify-center py-2.5 px-4 rounded-lg font-sans font-bold text-sm text-base-ink hover:bg-white/5 transition-colors"
+    >
+      Registrarme
+    </a>
+    <a href="/login" class="btn btn-primary w-full">
+      Iniciar Sesión
+    </a>
+  </div>
+</div>
+
+<style>
+  @reference "@/styles/global.css";
+
+  #main-nav.is-scrolled {
+    @apply bg-surface-base/90 backdrop-blur-md border-b border-white/5;
+  }
+
+  .mobile-accordion__trigger[aria-expanded="true"] .mobile-accordion__chevron {
+    @apply rotate-180 text-primary;
+  }
+</style>
+
+<script src="@/js/mobile-menu.js"></script>

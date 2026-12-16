@@ -1,0 +1,15 @@
+---
+import Heading from "../Heading.astro";
+import { CATEGORIAS } from "@/lib/data";
+import CategoryAccordion from "@/components/CategoryAccordion.astro";
+---
+
+<article class="container mx-auto space-y-12">
+  <Heading
+    title="Categorías"
+    eyebrow="¿Qué quieres vivir hoy?"
+    alignment="center"
+  />
+
+  <CategoryAccordion categorias={CATEGORIAS} defaultActiveId="skateboarding" />
+</article>

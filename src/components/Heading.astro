@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  eyebrow: string;
+  alignment?: "left" | "center" | "right";
+}
+
+const { title, eyebrow, alignment = "left" } = Astro.props;
+
+const alignmentClasses: Record<NonNullable<Props["alignment"]>, string> = {
+  left: "text-left items-start",
+  center: "text-center items-center",
+  right: "text-right items-end",
+};
+---
+
+<div class:list={["flex flex-col gap-1", alignmentClasses[alignment]]}>
+  <span class="text-sm font-semibold tracking-widest text-primary uppercase">{eyebrow}</span>
+  <h2 class="text-4xl font-semibold text-base-ink uppercase">{title}</h2>
+</div>

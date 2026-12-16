@@ -1,0 +1,26 @@
+---
+import Wrapper from "../Wrapper.astro";
+import Heading from "../Heading.astro";
+import { LUGARES } from "@/lib/data";
+import PlaceCard from "../PlaceCard.astro";
+---
+
+<Wrapper id="lugares">
+  <article class="container mx-auto space-y-12">
+    <Heading
+      title="Lugares"
+      eyebrow="Descubre eventos cerca de ti"
+      alignment="center"
+    />
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {LUGARES.map((lugar) => (
+        <PlaceCard
+          nombre={lugar.nombre}
+          ubicacion={lugar.ubicacion}
+          imagen={lugar.imagen}
+        />
+      ))}
+    </div>
+  </article>
+</Wrapper>

@@ -1,0 +1,49 @@
+---
+import HeroCarousel from "@/components/HeroCarousel";
+import HeroSearch from "@/components/HeroSearch";
+import { HERO_SLIDES } from "@/lib/data";
+---
+
+<header
+  id="inicio"
+  class="relative isolate z-50 overflow-x-clip px-2 md:px-8 pb-16 pt-24 md:pb-24 md:pt-36"
+>
+  <div
+    class="hero-background pointer-events-none absolute inset-0 -z-10"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container mx-auto text-center mb-10 md:mb-12">
+    <h1 class="font-display font-semibold text-base-ink text-3xl sm:text-4xl">
+      ¡El evento que esperabas ya tiene fecha!
+    </h1>
+    <p class="mt-2 text-muted-ink text-lg sm:text-2xl">
+      Compra tus entradas fácil, rápido y seguro
+    </p>
+  </div>
+
+  <HeroCarousel slides={HERO_SLIDES} client:load />
+
+  <div class="mt-8 md:mt-10">
+    <HeroSearch client:load />
+  </div>
+</header>
+
+<style>
+  @reference "@/styles/global.css";
+
+  .hero-background {
+    background-image: url("/sources/hero-noise-effect.webp");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 15%,
+      black 85%,
+      transparent 100%
+    );
+  }
+</style>

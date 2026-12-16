@@ -1,0 +1,14 @@
+---
+import { EVENTOS_RECIENTES } from "@/lib/data";
+import RecientesCarousel from "./RecientesCarousel";
+import Wrapper from "../Wrapper.astro";
+import Heading from "../Heading.astro";
+---
+
+<Wrapper id="recientes">
+  <article class="container mx-auto">
+    <Heading title="Recientes" eyebrow="Nuevos en Arena" />
+
+    <RecientesCarousel eventos={EVENTOS_RECIENTES} client:visible />
+  </article>
+</Wrapper>

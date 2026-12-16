@@ -1,0 +1,51 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Wrapper from "@/components/Wrapper.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Destacados from "@/components/sections/Destacados.astro";
+import Categorias from "@/components/sections/Categorias.astro";
+import Recientes from "@/components/sections/Recientes.astro";
+import Tendencias from "@/components/sections/Tendencias.astro";
+import Lugares from "@/components/sections/Lugares.astro";
+---
+
+<Layout title="Arena Freestyle">
+  <Hero />
+
+  <main class="relative isolate">
+    <div
+      class="main-background pointer-events-none absolute inset-0 -z-10"
+      aria-hidden="true"
+    ></div>
+
+    <Wrapper id="destacados">
+      <Destacados />
+      <Categorias />
+    </Wrapper>
+  </main>
+
+  <Recientes />
+  <Tendencias />
+  <Lugares />
+</Layout>
+
+<style>
+  @reference "@/styles/global.css";
+
+  .main-background {
+    background-image: url("/sources/grid-pattern.webp");
+    background-position: center;
+    background-repeat: repeat;
+    background-size: 150px;
+
+    opacity: 25%;
+
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 15%,
+      black 85%,
+      transparent 100%
+    );
+  }
+</style>

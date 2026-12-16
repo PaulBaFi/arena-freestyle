@@ -1,0 +1,14 @@
+---
+import { EVENTOS_RECIENTES } from "@/lib/data";
+import Heading from "../Heading.astro";
+import Wrapper from "../Wrapper.astro";
+import TendenciasCarousel from "./TendenciasCarousel";
+---
+
+<Wrapper id="tendencias">
+  <article class="container mx-auto">
+    <Heading title="Tendencias" eyebrow="Lo que todos están viendo" />
+
+    <TendenciasCarousel eventos={EVENTOS_RECIENTES} client:visible />
+  </article>
+</Wrapper>

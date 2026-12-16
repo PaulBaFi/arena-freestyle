@@ -1,0 +1,64 @@
+---
+import type { Categoria } from "@/lib/types";
+
+interface Props {
+  categorias: Categoria[];
+  defaultActiveId?: string;
+}
+
+const { categorias, defaultActiveId = "skateboarding" } = Astro.props;
+---
+
+<div
+  class="category-accordion flex flex-col md:flex-row gap-3 md:gap-4 h-auto md:h-105 lg:h-120 select-none"
+  data-category-accordion
+>
+  {categorias.map((categoria, index) => {
+    const isInitialActive = defaultActiveId
+      ? categoria.id === defaultActiveId
+      : index === 0;
+
+    return (
+      <a
+        data-category-item
+        data-active={isInitialActive ? "true" : "false"}
+        class="group relative overflow-hidden rounded-xl bg-surface-accent transition-[flex-grow,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] h-24 md:h-full md:flex-1 data-[active=true]:h-64 md:data-[active=true]:h-full md:data-[active=true]:flex-[4.5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <img
+          src={categoria.imagen}
+          alt={categoria.nombre}
+          class="absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out grayscale brightness-75 scale-105 group-data-[active=true]:grayscale-0 group-data-[active=true]:brightness-100 group-data-[active=true]:scale-100"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <div
+          class="pointer-events-none absolute inset-0 bg-black/45 transition-opacity duration-500 group-data-[active=true]:opacity-0"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent opacity-0 transition-opacity duration-500 group-data-[active=true]:opacity-100"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="pointer-events-none hidden md:flex absolute inset-0 items-center justify-center transition-opacity duration-300 group-data-[active=true]:opacity-0"
+          aria-hidden="true"
+        >
+          <span class="-rotate-90 whitespace-nowrap font-display text-lg lg:text-xl tracking-wide text-white">
+            {categoria.nombre}
+          </span>
+        </div>
+
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 p-5 md:p-7 flex items-end transition-all duration-300 md:opacity-0 md:translate-y-2 md:group-data-[active=true]:opacity-100 md:group-data-[active=true]:translate-y-0">
+          <h3 class="font-display text-xl sm:text-2xl lg:text-3xl text-white leading-wide">
+            {categoria.nombre}
+          </h3>
+        </div>
+      </a>
+    );
+  })}
+</div>
+
+<script src="@/js/accordeon.js"></script>

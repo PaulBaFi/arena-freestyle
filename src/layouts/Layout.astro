@@ -1,0 +1,110 @@
+---
+import Footer from "@/components/sections/Footer.astro";
+import Navbar from "@/components/sections/Navbar.astro";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+
+    <title>{title}</title>
+
+    <link
+      rel="icon"
+      href="/sources/favicon/favicon.ico"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/sources/favicon/favicon-32x32.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/sources/favicon/favicon-16x16.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/sources/favicon/apple-touch-icon.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="manifest"
+      href="/sources/favicon/site.webmanifest"
+      media="(prefers-color-scheme: light)"
+    />
+
+    <link
+      rel="icon"
+      href="/sources/favicon_dark/favicon.ico"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/sources/favicon_dark/favicon-32x32.png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/sources/favicon_dark/favicon-16x16.png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/sources/favicon_dark/apple-touch-icon.png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="manifest"
+      href="/sources/favicon_dark/site.webmanifest"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/ttf"
+      href="/fonts/Jockey_One/JockeyOne-Regular.ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/ttf"
+      href="/fonts/Roboto/Roboto-Regular.ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/ttf"
+      href="/fonts/Roboto/Roboto-Bold.ttf"
+      crossorigin
+    />
+  </head>
+  <body>
+    <Navbar />
+    <slot />
+    <Footer />
+  </body>
+</html>
